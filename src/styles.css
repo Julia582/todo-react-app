@@ -1,0 +1,190 @@
+/* ---------- Container ---------- */
+
+.container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f4f6f9;
+  transition: background 0.4s ease;
+  font-family: Arial, sans-serif;
+}
+
+.container.dark {
+  background: #121212;
+}
+
+/* ---------- Card ---------- */
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 420px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  transition: 0.4s ease;
+}
+
+.container.dark .card {
+  background: #1e1e1e;
+  color: white;
+}
+
+/* ---------- Top Bar ---------- */
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* ---------- Input ---------- */
+
+.inputSection {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  transition: 0.3s ease;
+}
+
+.container.dark input[type="text"] {
+  background: #2c2c2c;
+  color: white;
+  border: 1px solid #444;
+}
+
+.addBtn {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: none;
+  background: #667eea;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.addBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- Task List ---------- */
+
+.taskList {
+  list-style: none;
+  padding: 0;
+}
+
+.taskItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  animation: slideIn 0.4s ease forwards;
+  transition: 0.3s ease;
+}
+
+.container.dark .taskItem {
+  border-bottom: 1px solid #333;
+}
+
+.taskItem:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.container.dark .taskItem:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ---------- Bigger Checkbox ---------- */
+
+.taskItem input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  margin-right: 12px;
+  accent-color: #667eea;
+  transition: transform 0.2s ease;
+}
+
+.taskItem input[type="checkbox"]:hover {
+  transform: scale(1.1);
+}
+
+.container.dark .taskItem input[type="checkbox"] {
+  accent-color: #764ba2;
+}
+
+/* ---------- Task Animation ---------- */
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Completed ---------- */
+
+.completed {
+  text-decoration: line-through;
+  color: gray;
+}
+
+/* ---------- Delete Button ---------- */
+
+.deleteBtn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.deleteBtn:hover {
+  transform: scale(1.2);
+}
+.taskItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  animation: slideIn 0.4s ease forwards;
+  transition: 0.3s ease;
+}
+
+/* LEFT SIDE (checkbox + text alignment fix) */
+.taskItem .left {
+  display: flex;
+  align-items: center;
+  gap: 12px;   /* space between checkbox and text */
+  flex: 1;
+}
+
+/* Bigger checkbox */
+.taskItem input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  accent-color: #667eea;
+}
+
+/* Task text */
+.taskItem span {
+  font-size: 16px;
+  line-height: 1.4;
+  word-break: break-word;
+}
